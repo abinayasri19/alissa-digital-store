@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alissa Zane — Digital Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --blush:#F5D0D0;
+      --blush-light:#FBE8E8;
+      --crimson:#4A0011;
+      --crimson-mid:#7A1530;
+      --crimson-light:#B84060;
+      --cream:#FDF8F6;
+      --grid-line:rgba(74,0,17,0.07);
+      --text-dark:#1a0008;
+      --text-mid:#6b2035;
+    }
+
+    html{scroll-behavior:smooth;}
+
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:var(--cream);
+      color:var(--text-dark);
+      min-height:100vh;
+      /* GRAPH PAPER GRID */
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size:40px 40px;
+      background-attachment:fixed;
+    }
+
+    /* NAV */
+    nav{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:1.5rem 5rem;
+      background:rgba(253,248,246,0.92);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(74,0,17,0.1);
+      position:sticky;top:0;z-index:100;
+    }
+    .nav-brand{
+      font-family:'Playfair Display',serif;
+      font-size:1.3rem;color:var(--crimson);
+      display:flex;align-items:baseline;gap:0.3rem;
+    }
+    .nav-brand-first{font-weight:900;letter-spacing:-0.01em;}
+    .nav-brand-last{font-style:italic;font-weight:400;}
+    .nav-right{display:flex;align-items:center;gap:2.5rem;}
+    .nav-links a{
+      font-size:0.78rem;color:var(--crimson-mid);text-decoration:none;
+      letter-spacing:0.08em;text-transform:uppercase;font-weight:500;
+      transition:color 0.2s;
+    }
+    .nav-links a:hover{color:var(--crimson);}
+
+    /* HERO */
+    .hero{
+      max-width:1100px;margin:0 auto;
+      padding:7rem 5rem 5rem;
+      display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+    }
+    .hero-left{}
+    .hero-eyebrow{
+      font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+      color:var(--crimson-light);margin-bottom:1.5rem;font-weight:500;
+      display:flex;align-items:center;gap:0.75rem;
+    }
+    .hero-eyebrow::before{
+      content:'';display:block;width:30px;height:1px;background:var(--crimson-light);
+    }
+    .hero-title{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(3rem,5vw,4.5rem);
+      line-height:1.05;color:var(--crimson);
+      margin-bottom:0.5rem;font-weight:900;
+    }
+    .hero-title-italic{
+      font-style:italic;font-weight:400;
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(3.5rem,5.5vw,5.2rem);
+      display:block;color:var(--crimson-mid);line-height:1;
+    }
+    .hero-sub{
+      font-size:1rem;color:var(--text-mid);
+      max-width:380px;line-height:1.75;font-weight:300;
+      margin-top:1.5rem;margin-bottom:2.5rem;
+    }
+    .hero-cta{
+      display:inline-flex;align-items:center;gap:0.75rem;
+      background:var(--crimson);color:var(--blush);
+      padding:0.85rem 2rem;font-size:0.8rem;
+      letter-spacing:0.1em;text-transform:uppercase;font-weight:500;
+      text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;
+      font-family:'DM Sans',sans-serif;
+    }
+    .hero-cta:hover{background:var(--crimson-mid);}
+    .hero-cta-arrow{font-size:1rem;transition:transform 0.2s;}
+    .hero-cta:hover .hero-cta-arrow{transform:translateX(4px);}
+
+    .hero-right{
+      display:flex;flex-direction:column;gap:1rem;
+      align-items:flex-end;
+    }
+    .hero-stat-row{display:flex;gap:1rem;width:100%;}
+    .hero-stat{
+      background:rgba(255,255,255,0.7);backdrop-filter:blur(8px);
+      border:1px solid rgba(74,0,17,0.1);
+      padding:1.25rem 1.5rem;flex:1;
+    }
+    .hero-stat-num{
+      font-family:'Playfair Display',serif;
+      font-size:2rem;font-weight:700;color:var(--crimson);
+      line-height:1;margin-bottom:0.3rem;
+    }
+    .hero-stat-label{
+      font-size:0.7rem;letter-spacing:0.08em;
+      text-transform:uppercase;color:var(--text-mid);font-weight:500;
+    }
+    .hero-tagline{
+      background:var(--crimson);color:var(--blush);
+      padding:1.25rem 1.5rem;width:100%;
+      font-family:'Cormorant Garamond',serif;
+      font-style:italic;font-size:1.1rem;line-height:1.5;
+    }
+
+    /* DIVIDER */
+    .divider{
+      max-width:1100px;margin:0 auto;padding:0 5rem;
+      display:flex;align-items:center;gap:1.5rem;
+    }
+    .divider-line{flex:1;height:1px;background:rgba(74,0,17,0.12);}
+    .divider-label{
+      font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+      color:var(--crimson-mid);font-weight:500;white-space:nowrap;
+    }
+
+    /* SUBSCRIBE STRIP */
+    .subscribe-strip{
+      background:var(--blush);
+      border-top:1px solid rgba(74,0,17,0.1);
+      border-bottom:1px solid rgba(74,0,17,0.1);
+      padding:1.5rem 5rem;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:2rem;margin:3rem 0;
+    }
+    .subscribe-text p:first-child{
+      font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
+      color:var(--crimson-mid);font-weight:500;margin-bottom:0.25rem;
+    }
+    .subscribe-text p:last-child{
+      font-family:'Playfair Display',serif;font-style:italic;
+      font-size:1.1rem;color:var(--crimson);
+    }
+    .subscribe-form{display:flex;gap:0;flex:1;max-width:420px;}
+    .subscribe-input{
+      flex:1;padding:0.8rem 1rem;
+      border:1px solid rgba(74,0,17,0.2);border-right:none;
+      font-family:'DM Sans',sans-serif;font-size:0.88rem;
+      color:var(--text-dark);background:#fff;outline:none;
+    }
+    .subscribe-input:focus{border-color:var(--crimson);}
+    .subscribe-btn{
+      background:var(--crimson);color:var(--blush);border:none;
+      padding:0.8rem 1.5rem;font-size:0.75rem;
+      letter-spacing:0.08em;text-transform:uppercase;font-weight:500;
+      cursor:pointer;font-family:'DM Sans',sans-serif;
+      transition:background 0.2s;white-space:nowrap;
+    }
+    .subscribe-btn:hover{background:var(--crimson-mid);}
+    .subscribe-success{
+      display:none;font-size:0.85rem;color:var(--crimson);
+      font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1rem;
+    }
+
+    /* PRODUCTS */
+    .products-section{
+      max-width:1100px;margin:0 auto;padding:2rem 5rem 6rem;
+    }
+    .section-header{
+      display:flex;align-items:baseline;justify-content:space-between;
+      margin-bottom:2.5rem;
+    }
+    .section-title-big{
+      font-family:'Playfair Display',serif;
+      font-size:2rem;font-weight:700;color:var(--crimson);
+    }
+    .section-count{
+      font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;
+      color:var(--text-mid);font-weight:500;
+    }
+    .products-grid{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;
+    }
+
+    /* PRODUCT CARD */
+    .product-card{
+      background:#fff;
+      border:1px solid rgba(74,0,17,0.1);
+      cursor:pointer;overflow:hidden;
+      transition:transform 0.3s ease,box-shadow 0.3s ease;
+      position:relative;
+    }
+    .product-card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 20px 50px rgba(74,0,17,0.12);
+    }
+    .card-img-wrap{position:relative;overflow:hidden;}
+    .card-thumbnail{
+      width:100%;aspect-ratio:1;object-fit:cover;
+      display:block;transition:transform 0.4s ease;
+    }
+    .product-card:hover .card-thumbnail{transform:scale(1.03);}
+    .card-hover-overlay{
+      position:absolute;inset:0;
+      background:rgba(74,0,17,0.82);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transition:opacity 0.3s ease;
+    }
+    .product-card:hover .card-hover-overlay{opacity:1;}
+    .card-hover-text{
+      color:var(--blush);font-size:0.8rem;
+      letter-spacing:0.12em;text-transform:uppercase;font-weight:500;
+      border:1px solid rgba(245,208,208,0.5);padding:0.6rem 1.5rem;
+    }
+    .card-body{padding:1.25rem 1.5rem 1.5rem;}
+    .card-tag{
+      font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+      color:var(--crimson-light);font-weight:500;margin-bottom:0.5rem;
+    }
+    .card-title{
+      font-family:'Playfair Display',serif;font-size:1.05rem;
+      color:var(--crimson);line-height:1.3;margin-bottom:1rem;font-weight:700;
+    }
+    .card-footer{
+      display:flex;justify-content:space-between;align-items:center;
+      padding-top:1rem;border-top:1px solid rgba(74,0,17,0.07);
+    }
+    .card-price{
+      font-family:'Playfair Display',serif;font-size:1.3rem;
+      font-weight:700;color:var(--crimson);
+    }
+    .card-price-inr{
+      font-size:0.75rem;color:var(--text-mid);font-weight:400;
+      font-family:'DM Sans',sans-serif;margin-top:0.1rem;
+    }
+    .card-badge{
+      font-size:0.65rem;letter-spacing:0.06em;text-transform:uppercase;
+      background:var(--blush);color:var(--crimson-mid);
+      padding:0.3rem 0.65rem;font-weight:500;
+    }
+
+    /* MODAL */
+    .modal-overlay{
+      position:fixed;inset:0;
+      background:rgba(26,0,8,0.7);
+      z-index:200;display:flex;align-items:center;justify-content:center;
+      padding:1.5rem;opacity:0;pointer-events:none;
+      transition:opacity 0.3s ease;
+    }
+    .modal-overlay.active{opacity:1;pointer-events:all;}
+    .modal{
+      background:var(--cream);
+      max-width:900px;width:100%;max-height:92vh;overflow-y:auto;
+      display:grid;grid-template-columns:1.1fr 0.9fr;
+      transform:translateY(24px);transition:transform 0.35s ease;
+      position:relative;
+    }
+    .modal-overlay.active .modal{transform:translateY(0);}
+    .modal-close{
+      position:absolute;top:1rem;right:1rem;
+      background:none;border:none;font-size:1.4rem;cursor:pointer;
+      color:var(--crimson);z-index:10;line-height:1;width:32px;height:32px;
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    /* Modal screens */
+    .modal-screen{display:none;}
+    .modal-screen.active{display:grid;grid-template-columns:1.1fr 0.9fr;width:100%;}
+
+    /* PRODUCT INFO SCREEN */
+    .modal-info-left{padding:2.5rem;border-right:1px solid rgba(74,0,17,0.08);}
+    .modal-info-right{padding:2.5rem;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;}
+    .modal-tag{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-light);font-weight:500;margin-bottom:0.75rem;}
+    .modal-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--crimson);line-height:1.2;margin-bottom:1rem;font-weight:700;}
+    .modal-hook{font-size:0.92rem;color:var(--crimson-mid);font-weight:500;margin-bottom:1rem;line-height:1.65;}
+    .modal-body{font-size:0.85rem;color:var(--text-mid);line-height:1.75;margin-bottom:1rem;}
+    .modal-phase{font-size:0.75rem;font-weight:500;color:var(--crimson);letter-spacing:0.06em;text-transform:uppercase;margin:1rem 0 0.5rem;}
+    .modal-list{list-style:none;}
+    .modal-list li{font-size:0.82rem;color:var(--text-mid);padding:0.22rem 0 0.22rem 1rem;position:relative;line-height:1.5;}
+    .modal-list li::before{content:'→';position:absolute;left:0;color:var(--crimson-light);font-size:0.72rem;top:0.3rem;}
+
+    /* PAYMENT SIDE */
+    .modal-price{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--crimson);font-weight:700;line-height:1;}
+    .modal-price-inr{font-size:0.82rem;color:var(--text-mid);margin:0.25rem 0 1.5rem;}
+    .qr-wrap{background:#fff;border:1px solid rgba(74,0,17,0.1);padding:1.25rem;width:100%;margin-bottom:1.25rem;text-align:center;}
+    .qr-wrap-label{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--crimson-mid);font-weight:500;margin-bottom:0.75rem;}
+    .qr-img{width:155px;height:155px;object-fit:contain;display:block;margin:0 auto 0.75rem;}
+    .upi-chip{font-size:0.75rem;color:var(--text-mid);font-family:monospace;background:var(--blush);padding:0.3rem 0.75rem;display:inline-block;}
+    .pay-btn{
+      display:block;width:100%;background:var(--crimson);color:var(--blush);
+      border:none;padding:0.9rem;font-size:0.8rem;letter-spacing:0.1em;
+      text-transform:uppercase;font-weight:500;cursor:pointer;
+      font-family:'DM Sans',sans-serif;transition:background 0.2s;
+      margin-bottom:0.75rem;
+    }
+    .pay-btn:hover{background:var(--crimson-mid);}
+    .pay-note{font-size:0.7rem;color:var(--text-mid);line-height:1.6;}
+
+    /* PROOF SCREEN */
+    .proof-screen{
+      display:none;flex-direction:column;align-items:center;justify-content:center;
+      padding:4rem 3rem;text-align:center;width:100%;
+    }
+    .proof-screen.active{display:flex;}
+    .proof-icon{font-size:2.5rem;margin-bottom:1.5rem;}
+    .proof-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--crimson);margin-bottom:0.75rem;font-weight:700;}
+    .proof-sub{font-size:0.88rem;color:var(--text-mid);line-height:1.7;margin-bottom:2.5rem;max-width:360px;}
+    .proof-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+    .proof-btn-yes{
+      background:var(--crimson);color:var(--blush);border:none;
+      padding:0.85rem 2rem;font-size:0.8rem;letter-spacing:0.08em;
+      text-transform:uppercase;font-weight:500;cursor:pointer;
+      font-family:'DM Sans',sans-serif;transition:background 0.2s;
+    }
+    .proof-btn-yes:hover{background:var(--crimson-mid);}
+    .proof-btn-no{
+      background:none;color:var(--crimson-mid);
+      border:1px solid rgba(74,0,17,0.2);
+      padding:0.85rem 2rem;font-size:0.8rem;letter-spacing:0.08em;
+      text-transform:uppercase;font-weight:500;cursor:pointer;
+      font-family:'DM Sans',sans-serif;transition:all 0.2s;
+    }
+    .proof-btn-no:hover{border-color:var(--crimson);color:var(--crimson);}
+
+    /* NOT RECEIVED SCREEN */
+    .not-received-screen{
+      display:none;flex-direction:column;align-items:center;justify-content:center;
+      padding:4rem 3rem;text-align:center;width:100%;
+    }
+    .not-received-screen.active{display:flex;}
+    .nr-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--crimson);margin-bottom:0.75rem;font-weight:700;}
+    .nr-sub{font-size:0.85rem;color:var(--text-mid);line-height:1.7;margin-bottom:2rem;max-width:340px;}
+    .nr-input{
+      width:100%;max-width:340px;padding:0.8rem 1rem;
+      border:1px solid rgba(74,0,17,0.2);
+      font-family:'DM Sans',sans-serif;font-size:0.88rem;
+      color:var(--text-dark);background:#fff;outline:none;margin-bottom:1rem;
+    }
+    .nr-input:focus{border-color:var(--crimson);}
+    .nr-btn{
+      background:var(--crimson);color:var(--blush);border:none;
+      padding:0.85rem 2rem;font-size:0.8rem;letter-spacing:0.08em;
+      text-transform:uppercase;font-weight:500;cursor:pointer;
+      font-family:'DM Sans',sans-serif;transition:background 0.2s;width:100%;max-width:340px;
+    }
+    .nr-btn:hover{background:var(--crimson-mid);}
+    .nr-success{display:none;font-size:0.85rem;color:var(--crimson);margin-top:1rem;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1rem;}
+
+    /* REGISTER SCREEN */
+    .register-screen{
+      display:none;flex-direction:column;align-items:center;justify-content:center;
+      padding:4rem 3rem;text-align:center;width:100%;
+    }
+    .register-screen.active{display:flex;}
+    .reg-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--crimson);margin-bottom:0.5rem;font-weight:700;}
+    .reg-sub{font-size:0.85rem;color:var(--text-mid);line-height:1.7;margin-bottom:2rem;max-width:340px;}
+    .reg-input{
+      width:100%;max-width:340px;padding:0.8rem 1rem;
+      border:1px solid rgba(74,0,17,0.2);
+      font-family:'DM Sans',sans-serif;font-size:0.88rem;
+      color:var(--text-dark);background:#fff;outline:none;margin-bottom:0.75rem;
+    }
+    .reg-input:focus{border-color:var(--crimson);}
+    .reg-btn{
+      background:var(--crimson);color:var(--blush);border:none;
+      padding:0.85rem 2rem;font-size:0.8rem;letter-spacing:0.08em;
+      text-transform:uppercase;font-weight:500;cursor:pointer;
+      font-family:'DM Sans',sans-serif;transition:background 0.2s;width:100%;max-width:340px;margin-top:0.25rem;
+    }
+    .reg-btn:hover{background:var(--crimson-mid);}
+    .reg-error{color:#c0392b;font-size:0.78rem;margin-bottom:0.5rem;display:none;}
+
+    /* FOOTER */
+    footer{
+      border-top:1px solid rgba(74,0,17,0.1);
+      background:rgba(253,248,246,0.95);
+      padding:2rem 5rem;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .footer-brand{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--crimson);}
+    .footer-note{font-size:0.72rem;color:var(--text-mid);}
+
+    @media(max-width:768px){
+      nav{padding:1.25rem 1.5rem;}
+      .hero{grid-template-columns:1fr;padding:3rem 1.5rem 2rem;gap:2rem;}
+      .hero-right{display:none;}
+      .subscribe-strip{flex-direction:column;padding:1.5rem;gap:1rem;}
+      .subscribe-form{max-width:100%;}
+      .products-section{padding:1rem 1.5rem 4rem;}
+      .modal{grid-template-columns:1fr;}
+      .modal-screen.active{grid-template-columns:1fr;}
+      .modal-info-left{border-right:none;border-bottom:1px solid rgba(74,0,17,0.08);}
+      footer{flex-direction:column;gap:0.5rem;padding:1.5rem;text-align:center;}
+      .divider{padding:0 1.5rem;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <span class="nav-brand-first">Alissa</span>
+    <span class="nav-brand-last">Zane</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="mailto:alissazane@gmail.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Digital Products for Data People</p>
+    <h1 class="hero-title">
+      Think first,<br>
+      <span class="hero-title-italic">then build.</span>
+    </h1>
+    <p class="hero-sub">Frameworks and workflows built by someone learning in public — for analysts who want to do it right from day one.</p>
+    <a href="#products" class="hero-cta">Browse Products <span class="hero-cta-arrow">→</span></a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tagline">"Most tutorials start with pivot tables. This one starts with questions."</div>
+    <div style="background:rgba(255,255,255,0.7);backdrop-filter:blur(8px);border:1px solid rgba(74,0,17,0.1);padding:1.5rem;margin-top:1rem;">
+      <p style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--crimson-mid);font-weight:500;margin-bottom:0.75rem;">What's inside each product</p>
+      <p style="font-size:0.85rem;color:var(--text-mid);line-height:1.75;font-weight:300;">Frameworks and structured workflows built for analysts at every level — from first dashboard to repeatable process.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-label">Stay in the loop</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- SUBSCRIBE STRIP -->
+<div class="subscribe-strip">
+  <div class="subscribe-text">
+    <p>New drops & free releases</p>
+    <p>Get notified when something new lands.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-start;flex:1;max-width:420px;">
+    <div class="subscribe-form" id="subscribeForm">
+      <input class="subscribe-input" type="email" placeholder="your@email.com" id="subEmail"/>
+      <button class="subscribe-btn" onclick="subscribe()">Notify Me</button>
+    </div>
+    <p class="subscribe-success" id="subSuccess">You're in! I'll drop you a note when something new lands.</p>
+  </div>
+</div>
+
+<div class="divider" style="margin-bottom:3rem;">
+  <div class="divider-line"></div>
+  <span class="divider-label">Available Now</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2 class="section-title-big">Products</h2>
+    <span class="section-count">1 Available</span>
+  </div>
+  <div class="products-grid">
+    <div class="product-card" onclick="openModal()">
+      <div class="card-img-wrap">
+        <img class="card-thumbnail" src="thumbnail.png" alt="Dashboard Before You Build"/>
+        <div class="card-hover-overlay">
+          <span class="card-hover-text">View & Buy</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">PDF Framework · Excel · 2 Phases</p>
+        <h3 class="card-title">Dashboard Before You Build</h3>
+        <div class="card-footer">
+          <div>
+            <div class="card-price">$5</div>
+            <div class="card-price-inr" id="cardPriceInr">≈ ₹418</div>
+          </div>
+          <span class="card-badge">PDF + Dataset</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <!-- SCREEN 1: Product Info + Payment -->
+    <div class="modal-screen active" id="screenProduct" style="grid-template-columns:1.6fr 1fr;">
+      <div class="modal-info-left" style="padding:2.5rem 3rem;">
+        <p class="modal-tag">PDF Framework · Excel · 11 Steps · 2 Phases</p>
+        <h2 class="modal-title" style="font-size:1.75rem;">Dashboard Before You Build</h2>
+        <p class="modal-hook" style="font-size:1rem;">"Stop guessing. This framework teaches you to analyze your data before touching a single chart — so every dashboard you build actually makes sense."</p>
+        <p class="modal-body">Most dashboard tutorials start with pivot tables. This one starts with questions. A 2-phase framework that walks you through understanding your data completely before you design a single chart. The result? Dashboards that tell a clear story instead of just displaying numbers.</p>
+        <p class="modal-phase">Phase 1 — Understand the Data</p>
+        <ul class="modal-list">
+          <li>Classify every column so you know what role each field plays</li>
+          <li>Evaluate cardinality to decide what goes in filters vs. charts</li>
+          <li>Select KPIs a manager would actually care about</li>
+          <li>Identify what's missing — derived fields, rates, flags</li>
+        </ul>
+        <p class="modal-phase">Phase 2 — Design Before You Build</p>
+        <ul class="modal-list">
+          <li>Define the business context and the 2–3 questions your dashboard answers</li>
+          <li>Choose a layout that fits the story — KPI-focused, trend, geography, or comparison</li>
+          <li>Set visual hierarchy so your most important chart gets the most space</li>
+          <li>Write the dashboard story in 1–2 sentences before opening Excel</li>
+        </ul>
+        <p class="modal-phase">Who this is for</p>
+        <ul class="modal-list">
+          <li>Students building their first dashboard for placement/internship prep</li>
+          <li>Anyone who's built dashboards but never had a repeatable process</li>
+          <li>Excel beginners who want to think like a data analyst from day one</li>
+        </ul>
+        <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(74,0,17,0.08);display:flex;gap:1.5rem;">
+          <div><p style="font-size:1.5rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--crimson);">11</p><p style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-mid);font-weight:500;">Steps</p></div>
+          <div><p style="font-size:1.5rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--crimson);">2</p><p style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-mid);font-weight:500;">Phases</p></div>
+          <div><p style="font-size:1.5rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--crimson);">1</p><p style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-mid);font-weight:500;">Dataset Incl.</p></div>
+        </div>
+      </div>
+      <div class="modal-info-right" style="padding:2rem 1.5rem;border-left:1px solid rgba(74,0,17,0.08);">
+        <div class="modal-price">$5</div>
+        <div class="modal-price-inr" id="modalPriceInr">≈ ₹418 · One-time</div>
+        <div class="qr-wrap" style="margin-top:1.25rem;">
+          <p class="qr-wrap-label">Scan to pay via UPI</p>
+          <img class="qr-img" src="qr.jpeg" alt="UPI QR" style="width:180px;height:180px;"/>
+          <p class="upi-chip">alissazane@okhdfcbank</p>
+        </div>
+        <button class="pay-btn" onclick="handleSendProof()" style="margin-top:1.25rem;">Send Payment Proof →</button>
+        <p class="pay-note" style="margin-top:0.75rem;">After paying, click above. Gmail opens with a pre-filled template — just attach your screenshot and send.</p>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: Received or not? -->
+    <div class="proof-screen" id="screenProof">
+      <div class="proof-icon">📬</div>
+      <h2 class="proof-title">Did you receive your product?</h2>
+      <p class="proof-sub">Once you've sent your payment proof, I'll verify and deliver your product via email. Has it arrived?</p>
+      <div class="proof-btns">
+        <button class="proof-btn-yes" onclick="showRegister()">Yes, I received it ✓</button>
+        <button class="proof-btn-no" onclick="showNotReceived()">Not yet</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: Not received -->
+    <div class="not-received-screen" id="screenNotReceived">
+      <h2 class="nr-title">Let's sort this out.</h2>
+      <p class="nr-sub">Drop your email below and I'll reach out to verify your payment and send your product.</p>
+      <input class="nr-input" type="email" id="nrEmail" placeholder="your@email.com"/>
+      <input class="nr-input" type="text" id="nrName" placeholder="Your name"/>
+      <button class="nr-btn" onclick="submitNotReceived()">Send Follow-up Request</button>
+      <p class="nr-success" id="nrSuccess">Got it! I'll reach out to you within a few hours.</p>
+    </div>
+
+    <!-- SCREEN 4: Create account -->
+    <div class="register-screen" id="screenRegister">
+      <h2 class="reg-title">Create your account</h2>
+      <p class="reg-sub">Save your purchase and get access to your products anytime. Takes 30 seconds.</p>
+      <p class="reg-error" id="regError"></p>
+      <input class="reg-input" type="text" id="regName" placeholder="Your name"/>
+      <input class="reg-input" type="email" id="regEmail" placeholder="your@email.com"/>
+      <input class="reg-input" type="password" id="regPass" placeholder="Create a password"/>
+      <button class="reg-btn" onclick="registerUser()">Create Account & Access Product</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span class="footer-brand">Alissa Zane</span>
+  <span class="footer-note">© 2026 · Digital products for data people</span>
+</footer>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey:"AIzaSyCUZpXrvYlVW4SE5v3j9uOva3Vw0sErcWQ",
+    authDomain:"alissa-digital-products.firebaseapp.com",
+    projectId:"alissa-digital-products",
+    storageBucket:"alissa-digital-products.firebasestorage.app",
+    messagingSenderId:"774898312824",
+    appId:"1:774898312824:web:7bb211522f8731ba26ef8d",
+    measurementId:"G-H8S1ZT3ZCL"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  // Live USD→INR rate
+  let usdToInr = 83.5;
+  fetch('https://api.exchangerate-api.com/v4/latest/USD')
+    .then(r=>r.json()).then(d=>{
+      usdToInr = d.rates.INR || 83.5;
+      const inr = Math.round(5 * usdToInr);
+      document.getElementById('cardPriceInr').textContent = `≈ ₹${inr}`;
+      document.getElementById('modalPriceInr').textContent = `≈ ₹${inr} · One-time · PDF + Dataset`;
+    }).catch(()=>{});
+
+  // Subscribe
+  window.subscribe = async () => {
+    const email = document.getElementById('subEmail').value.trim();
+    if(!email || !email.includes('@')) return;
+    try {
+      await addDoc(collection(db,'subscribers'),{
+        email, subscribedAt: serverTimestamp(), source:'homepage'
+      });
+      document.getElementById('subscribeForm').style.display='none';
+      document.getElementById('subSuccess').style.display='block';
+    } catch(e){ console.log(e); }
+  };
+
+  // Track product view
+  window.logView = async () => {
+    try {
+      await addDoc(collection(db,'visitors'),{
+        event:'product_view', product:'Dashboard Before You Build',
+        timestamp:serverTimestamp(), referrer:document.referrer||'direct'
+      });
+    } catch(e){}
+  };
+
+  // Track proof click
+  window.logProofClick = async () => {
+    try {
+      await addDoc(collection(db,'visitors'),{
+        event:'send_proof_click', product:'Dashboard Before You Build',
+        timestamp:serverTimestamp()
+      });
+    } catch(e){}
+  };
+
+  // Not received
+  window.submitNotReceived = async () => {
+    const email = document.getElementById('nrEmail').value.trim();
+    const name = document.getElementById('nrName').value.trim();
+    if(!email) return;
+    try {
+      await addDoc(collection(db,'not_received'),{
+        email, name, product:'Dashboard Before You Build',
+        timestamp:serverTimestamp(), resolved:false
+      });
+      document.getElementById('nrSuccess').style.display='block';
+    } catch(e){ console.log(e); }
+  };
+
+  // Register buyer
+  window.registerUser = async () => {
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pass = document.getElementById('regPass').value;
+    const errEl = document.getElementById('regError');
+    errEl.style.display='none';
+    if(!name||!email||!pass){ errEl.textContent='Please fill all fields.';errEl.style.display='block';return; }
+    if(pass.length < 6){ errEl.textContent='Password must be at least 6 characters.';errEl.style.display='block';return; }
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await addDoc(collection(db,'buyers'),{
+        uid:cred.user.uid, name, email,
+        purchases:['Dashboard Before You Build'],
+        purchasedAt:serverTimestamp()
+      });
+      // Store in session
+      sessionStorage.setItem('buyer', JSON.stringify({name, email, uid:cred.user.uid}));
+      closeModal();
+      alert(`Welcome, ${name}! Your account is created. You can now log in anytime to access your purchases.`);
+    } catch(e){
+      if(e.code==='auth/email-already-in-use'){
+        errEl.textContent='Email already registered. Try logging in.';
+      } else {
+        errEl.textContent = e.message;
+      }
+      errEl.style.display='block';
+    }
+  };
+</script>
+
+<script>
+  function openModal(){
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow='hidden';
+    showScreen('screenProduct');
+    if(window.logView) window.logView();
+  }
+  function closeModal(){
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow='';
+  }
+  function handleOverlayClick(e){
+    if(e.target===document.getElementById('modalOverlay')) closeModal();
+  }
+  function showScreen(id){
+    ['screenProduct','screenProof','screenNotReceived','screenRegister'].forEach(s=>{
+      const el = document.getElementById(s);
+      if(el.classList.contains('modal-screen')){
+        el.classList.toggle('active', s===id);
+      } else {
+        el.classList.toggle('active', s===id);
+      }
+    });
+  }
+  function handleSendProof(){
+    if(window.logProofClick) window.logProofClick();
+    const mailto = "mailto:alissazane@gmail.com?subject=Payment%20Proof%20%E2%80%94%20Dashboard%20Before%20You%20Build&body=Hi%20Alissa%2C%0A%0AI%20have%20completed%20the%20payment%20for%20Dashboard%20Before%20You%20Build%20(%245).%0A%0AName%3A%20%5BYour%20full%20name%5D%0AEmail%3A%20%5BYour%20email%20address%5D%0ATransaction%20ID%3A%20%5BUPI%20transaction%20reference%20number%5D%0AAmount%20Paid%3A%20%5BAmount%5D%0A%0AScreenshot%20attached%20below.%0A%0AThank%20you!";
+    window.location.href = mailto;
+    setTimeout(()=> showScreen('screenProof'), 1500);
+  }
+  function showNotReceived(){ showScreen('screenNotReceived'); }
+  function showRegister(){ showScreen('screenRegister'); }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+</script>
+
+</body>
+</html>

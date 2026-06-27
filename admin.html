@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Alissa Digital Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --blush:#F5D0D0;--crimson:#4A0011;--crimson-mid:#7A1530;
+      --cream:#FDF8F6;--text-dark:#1a0008;--text-mid:#6b2035;
+      --success:#2d6a4f;--warn:#b45309;
+    }
+    body{font-family:'DM Sans',sans-serif;background:#f5f0f0;color:var(--text-dark);min-height:100vh;}
+
+    /* LOGIN */
+    #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--crimson);background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:40px 40px;}
+    .login-box{background:var(--cream);padding:3rem;width:100%;max-width:380px;}
+    .login-brand{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--crimson);margin-bottom:0.25rem;}
+    .login-brand span{font-style:italic;font-weight:400;}
+    .login-sub{font-size:0.78rem;color:var(--text-mid);margin-bottom:2rem;letter-spacing:0.03em;}
+    .login-label{display:block;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--crimson-mid);font-weight:500;margin-bottom:0.4rem;}
+    .login-input{width:100%;padding:0.75rem 1rem;border:1px solid rgba(74,0,17,0.2);font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text-dark);background:#fff;margin-bottom:1rem;outline:none;transition:border-color 0.2s;}
+    .login-input:focus{border-color:var(--crimson);}
+    .login-btn{width:100%;background:var(--crimson);color:var(--blush);border:none;padding:0.85rem;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+    .login-btn:hover{background:var(--crimson-mid);}
+    .login-error{color:#c0392b;font-size:0.78rem;margin-top:0.75rem;display:none;}
+
+    /* ADMIN */
+    #adminDashboard{display:none;}
+    .admin-nav{background:var(--crimson);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+    .admin-nav-brand{color:var(--blush);font-family:'Playfair Display',serif;font-size:1rem;}
+    .admin-nav-brand span{font-style:italic;font-weight:400;}
+    .logout-btn{background:none;border:1px solid rgba(245,208,208,0.3);color:var(--blush);padding:0.4rem 1rem;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+    .logout-btn:hover{background:rgba(245,208,208,0.1);}
+
+    .admin-body{max-width:1200px;margin:0 auto;padding:2.5rem 2rem;}
+    .admin-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+    .admin-title{font-family:'Playfair Display',serif;font-size:1.75rem;color:var(--crimson);font-weight:700;}
+    .admin-date{font-size:0.78rem;color:var(--text-mid);margin-top:0.25rem;}
+
+    /* STATS */
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;}
+    .stat-card{background:#fff;border:1px solid rgba(74,0,17,0.08);padding:1.25rem 1.5rem;}
+    .stat-label{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-mid);margin-bottom:0.5rem;font-weight:500;}
+    .stat-value{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--crimson);line-height:1;}
+    .stat-sub{font-size:0.7rem;color:var(--text-mid);margin-top:0.3rem;}
+
+    /* TABS */
+    .tabs{display:flex;gap:0;margin-bottom:1.5rem;border-bottom:1px solid rgba(74,0,17,0.1);}
+    .tab-btn{background:none;border:none;padding:0.75rem 1.5rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;color:var(--text-mid);cursor:pointer;font-family:'DM Sans',sans-serif;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;}
+    .tab-btn.active{color:var(--crimson);border-bottom-color:var(--crimson);}
+    .tab-btn:hover{color:var(--crimson);}
+
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;}
+
+    /* TABLE */
+    .table-card{background:#fff;border:1px solid rgba(74,0,17,0.08);overflow:hidden;margin-bottom:1.5rem;}
+    .table-card table{width:100%;border-collapse:collapse;}
+    .table-card th{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-mid);font-weight:500;padding:0.75rem 1.25rem;text-align:left;border-bottom:1px solid rgba(74,0,17,0.08);background:var(--cream);}
+    .table-card td{font-size:0.82rem;color:var(--text-dark);padding:0.85rem 1.25rem;border-bottom:1px solid rgba(74,0,17,0.04);vertical-align:middle;}
+    .table-card tr:last-child td{border-bottom:none;}
+    .table-card tr:hover td{background:rgba(245,208,208,0.15);}
+
+    .badge{display:inline-block;font-size:0.65rem;letter-spacing:0.06em;text-transform:uppercase;padding:0.2rem 0.6rem;font-weight:500;}
+    .badge-view{background:rgba(74,0,17,0.07);color:var(--crimson-mid);}
+    .badge-proof{background:rgba(45,106,79,0.1);color:var(--success);}
+    .badge-pending{background:rgba(180,83,9,0.1);color:var(--warn);}
+    .badge-resolved{background:rgba(45,106,79,0.1);color:var(--success);}
+
+    .mono{font-family:'DM Mono',monospace;font-size:0.76rem;color:var(--text-mid);}
+    .empty{padding:3rem;text-align:center;color:var(--text-mid);font-size:0.85rem;font-style:italic;}
+    .loading-row td{text-align:center;color:var(--text-mid);font-style:italic;font-size:0.83rem;}
+
+    /* ADD PRODUCT */
+    .add-product-form{background:#fff;border:1px solid rgba(74,0,17,0.08);padding:2rem;margin-bottom:2rem;}
+    .form-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--crimson);margin-bottom:1.5rem;font-weight:700;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+    .form-field{display:flex;flex-direction:column;gap:0.4rem;}
+    .form-field.full{grid-column:1/-1;}
+    .form-label{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--crimson-mid);font-weight:500;}
+    .form-input{padding:0.75rem 1rem;border:1px solid rgba(74,0,17,0.2);font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text-dark);background:#fff;outline:none;transition:border-color 0.2s;}
+    .form-input:focus{border-color:var(--crimson);}
+    textarea.form-input{resize:vertical;min-height:80px;}
+    .form-actions{display:flex;gap:1rem;align-items:center;margin-top:1rem;}
+    .form-btn{background:var(--crimson);color:var(--blush);border:none;padding:0.8rem 2rem;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+    .form-btn:hover{background:var(--crimson-mid);}
+    .form-btn-outline{background:none;color:var(--crimson-mid);border:1px solid rgba(74,0,17,0.2);padding:0.8rem 2rem;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+    .form-btn-outline:hover{border-color:var(--crimson);color:var(--crimson);}
+    .form-success{font-size:0.82rem;color:var(--success);font-style:italic;display:none;}
+
+    /* NOTIFY BTN */
+    .notify-btn{background:var(--crimson);color:var(--blush);border:none;padding:0.6rem 1.25rem;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+    .notify-btn:hover{background:var(--crimson-mid);}
+
+    .section-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;}
+    .section-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--crimson-mid);font-weight:500;}
+    .refresh-btn{background:none;border:1px solid rgba(74,0,17,0.15);color:var(--crimson-mid);padding:0.35rem 0.85rem;font-size:0.7rem;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+    .refresh-btn:hover{background:var(--crimson);color:var(--blush);border-color:var(--crimson);}
+
+    @media(max-width:700px){
+      .stats-grid{grid-template-columns:repeat(2,1fr);}
+      .form-grid{grid-template-columns:1fr;}
+      .admin-body{padding:1.5rem 1rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <p class="login-brand">Alissa <span>Zane</span></p>
+    <p class="login-sub">Admin dashboard — authorized access only</p>
+    <label class="login-label">Email</label>
+    <input class="login-input" type="email" id="loginEmail" placeholder="your@email.com"/>
+    <label class="login-label">Password</label>
+    <input class="login-input" type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()"/>
+    <button class="login-btn" onclick="login()">Sign In</button>
+    <p class="login-error" id="loginError">Incorrect credentials.</p>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="adminDashboard">
+  <nav class="admin-nav">
+    <span class="admin-nav-brand">Alissa <span>Zane</span> · Admin</span>
+    <button class="logout-btn" onclick="logout()">Sign Out</button>
+  </nav>
+
+  <div class="admin-body">
+    <div class="admin-top">
+      <div>
+        <h1 class="admin-title">Dashboard</h1>
+        <p class="admin-date" id="adminDate"></p>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-label">Product Views</p>
+        <p class="stat-value" id="sViews">—</p>
+        <p class="stat-sub">modal opened</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Proof Clicks</p>
+        <p class="stat-value" id="sProofs">—</p>
+        <p class="stat-sub">send proof tapped</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Subscribers</p>
+        <p class="stat-value" id="sSubs">—</p>
+        <p class="stat-sub">email list</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Follow-ups</p>
+        <p class="stat-value" id="sFollowups">—</p>
+        <p class="stat-sub">not received</p>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('activity')">Activity</button>
+      <button class="tab-btn" onclick="switchTab('subscribers')">Subscribers</button>
+      <button class="tab-btn" onclick="switchTab('followups')">Follow-ups</button>
+      <button class="tab-btn" onclick="switchTab('products')">Add Product</button>
+    </div>
+
+    <!-- ACTIVITY TAB -->
+    <div class="tab-panel active" id="tab-activity">
+      <div class="section-row">
+        <span class="section-label">Recent Activity</span>
+        <button class="refresh-btn" onclick="loadActivity()">↻ Refresh</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Event</th><th>Product</th><th>Time</th><th>Source</th></tr></thead>
+          <tbody id="activityTable"><tr class="loading-row"><td colspan="4">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SUBSCRIBERS TAB -->
+    <div class="tab-panel" id="tab-subscribers">
+      <div class="section-row">
+        <span class="section-label">Email Subscribers</span>
+        <button class="refresh-btn" onclick="loadSubscribers()">↻ Refresh</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Email</th><th>Subscribed</th><th>Source</th><th>Action</th></tr></thead>
+          <tbody id="subscribersTable"><tr class="loading-row"><td colspan="4">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FOLLOW-UPS TAB -->
+    <div class="tab-panel" id="tab-followups">
+      <div class="section-row">
+        <span class="section-label">Not Received — Follow-ups</span>
+        <button class="refresh-btn" onclick="loadFollowups()">↻ Refresh</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Product</th><th>Time</th><th>Status</th></tr></thead>
+          <tbody id="followupsTable"><tr class="loading-row"><td colspan="5">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADD PRODUCT TAB -->
+    <div class="tab-panel" id="tab-products">
+      <div class="add-product-form">
+        <h2 class="form-title">Add New Product & Notify Subscribers</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label">Product Name</label>
+            <input class="form-input" type="text" id="pName" placeholder="e.g. Excel Pivot Table Masterclass"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Price</label>
+            <input class="form-input" type="text" id="pPrice" placeholder="e.g. $10"/>
+          </div>
+          <div class="form-field full">
+            <label class="form-label">Short Description</label>
+            <textarea class="form-input" id="pDesc" placeholder="One or two sentences about the product..."></textarea>
+          </div>
+          <div class="form-field full">
+            <label class="form-label">Product Link (your site URL)</label>
+            <input class="form-input" type="text" id="pLink" placeholder="https://yoursite.netlify.app"/>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="form-btn" onclick="addProductAndNotify()">Save & Notify All Subscribers</button>
+          <button class="form-btn-outline" onclick="addProductOnly()">Save Only (no email)</button>
+          <span class="form-success" id="formSuccess">✓ Product saved and subscribers notified!</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Stub until module loads — prevents "not defined" on early clicks
+  window.login = () => {};
+  window.logout = () => {};
+  window.switchTab = (tab) => {
+    document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+      const tabs=['activity','subscribers','followups','products'];
+      b.classList.toggle('active', tabs[i]===tab);
+    });
+    document.querySelectorAll('.tab-panel').forEach(p=>{
+      p.classList.toggle('active', p.id===`tab-${tab}`);
+    });
+  };
+</script>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init('bnGC9Kko7Op-QF9bp');</script>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+  import { getFirestore, collection, getDocs, addDoc, updateDoc, doc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey:"AIzaSyCUZpXrvYlVW4SE5v3j9uOva3Vw0sErcWQ",
+    authDomain:"alissa-digital-products.firebaseapp.com",
+    projectId:"alissa-digital-products",
+    storageBucket:"alissa-digital-products.firebasestorage.app",
+    messagingSenderId:"774898312824",
+    appId:"1:774898312824:web:7bb211522f8731ba26ef8d",
+    measurementId:"G-H8S1ZT3ZCL"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ADMIN CREDENTIALS — REPLACE PASSWORD BEFORE DEPLOYING
+  const ADMIN_EMAIL = "alissazane@gmail.com";
+  const ADMIN_PASS = "YOUR_NEW_PASSWORD_HERE";
+
+  window.login = () => {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    const err = document.getElementById('loginError');
+    if(email===ADMIN_EMAIL && pass===ADMIN_PASS){
+      document.getElementById('loginScreen').style.display='none';
+      document.getElementById('adminDashboard').style.display='block';
+      document.getElementById('adminDate').textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+      loadActivity(); loadSubscribers(); loadFollowups();
+    } else {
+      err.style.display='block';
+    }
+  };
+
+  window.logout = () => {
+    document.getElementById('loginScreen').style.display='flex';
+    document.getElementById('adminDashboard').style.display='none';
+    document.getElementById('loginPass').value='';
+  };
+
+  window.switchTab = (tab) => {
+    document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+      const tabs=['activity','subscribers','followups','products'];
+      b.classList.toggle('active', tabs[i]===tab);
+    });
+    document.querySelectorAll('.tab-panel').forEach(p=>{
+      p.classList.toggle('active', p.id===`tab-${tab}`);
+    });
+  };
+
+  window.loadActivity = async () => {
+    const tbody = document.getElementById('activityTable');
+    tbody.innerHTML='<tr class="loading-row"><td colspan="4">Loading...</td></tr>';
+    try {
+      const q = query(collection(db,'visitors'), orderBy('timestamp','desc'), limit(50));
+      const snap = await getDocs(q);
+      const docs=[];
+      snap.forEach(d=>docs.push({id:d.id,...d.data()}));
+      const views = docs.filter(d=>d.event==='product_view').length;
+      const proofs = docs.filter(d=>d.event==='send_proof_click').length;
+      document.getElementById('sViews').textContent=views;
+      document.getElementById('sProofs').textContent=proofs;
+      if(!docs.length){tbody.innerHTML='<tr><td colspan="4" class="empty">No activity yet.</td></tr>';return;}
+      tbody.innerHTML=docs.map(d=>{
+        const t = d.timestamp ? new Date(d.timestamp.seconds*1000).toLocaleString('en-IN') : '—';
+        const badge = d.event==='product_view'
+          ? '<span class="badge badge-view">View</span>'
+          : '<span class="badge badge-proof">Proof Click</span>';
+        let src='direct';
+        try{ if(d.referrer&&d.referrer!=='direct') src=new URL(d.referrer).hostname; }catch(e){}
+        return `<tr><td>${badge}</td><td>${d.product||'—'}</td><td class="mono">${t}</td><td class="mono">${src}</td></tr>`;
+      }).join('');
+    }catch(e){tbody.innerHTML=`<tr><td colspan="4" class="empty">Error: ${e.message}</td></tr>`;}
+  };
+
+  window.loadSubscribers = async () => {
+    const tbody = document.getElementById('subscribersTable');
+    tbody.innerHTML='<tr class="loading-row"><td colspan="4">Loading...</td></tr>';
+    try {
+      const snap = await getDocs(query(collection(db,'subscribers'), orderBy('subscribedAt','desc')));
+      const docs=[];
+      snap.forEach(d=>docs.push({id:d.id,...d.data()}));
+      document.getElementById('sSubs').textContent=docs.length;
+      if(!docs.length){tbody.innerHTML='<tr><td colspan="4" class="empty">No subscribers yet.</td></tr>';return;}
+      tbody.innerHTML=docs.map(d=>{
+        const t = d.subscribedAt ? new Date(d.subscribedAt.seconds*1000).toLocaleDateString('en-IN') : '—';
+        return `<tr><td class="mono">${d.email}</td><td class="mono">${t}</td><td>${d.source||'—'}</td><td><button class="notify-btn" onclick="notifyOne('${d.email}')">Notify</button></td></tr>`;
+      }).join('');
+    }catch(e){tbody.innerHTML=`<tr><td colspan="4" class="empty">Error: ${e.message}</td></tr>`;}
+  };
+
+  window.loadFollowups = async () => {
+    const tbody = document.getElementById('followupsTable');
+    tbody.innerHTML='<tr class="loading-row"><td colspan="5">Loading...</td></tr>';
+    try {
+      const snap = await getDocs(query(collection(db,'not_received'), orderBy('timestamp','desc')));
+      const docs=[];
+      snap.forEach(d=>docs.push({id:d.id,...d.data()}));
+      document.getElementById('sFollowups').textContent=docs.filter(d=>!d.resolved).length;
+      if(!docs.length){tbody.innerHTML='<tr><td colspan="5" class="empty">No follow-ups yet.</td></tr>';return;}
+      tbody.innerHTML=docs.map(d=>{
+        const t = d.timestamp ? new Date(d.timestamp.seconds*1000).toLocaleString('en-IN') : '—';
+        const badge = d.resolved
+          ? '<span class="badge badge-resolved">Resolved</span>'
+          : '<span class="badge badge-pending">Pending</span>';
+        const resolveBtn = !d.resolved
+          ? `<button class="notify-btn" onclick="resolveFollowup('${d.id}')">Mark Resolved</button>`
+          : '';
+        return `<tr><td>${d.name||'—'}</td><td class="mono">${d.email}</td><td>${d.product||'—'}</td><td class="mono">${t}</td><td>${badge} ${resolveBtn}</td></tr>`;
+      }).join('');
+    }catch(e){tbody.innerHTML=`<tr><td colspan="5" class="empty">Error: ${e.message}</td></tr>`;}
+  };
+
+  window.resolveFollowup = async (id) => {
+    try {
+      await updateDoc(doc(db,'not_received',id),{resolved:true});
+      loadFollowups();
+    }catch(e){ alert('Error: '+e.message); }
+  };
+
+  window.notifyOne = (email) => {
+    const name = document.getElementById('pName').value || 'New Product';
+    const price = document.getElementById('pPrice').value || '';
+    const desc = document.getElementById('pDesc').value || '';
+    const link = document.getElementById('pLink').value || '';
+    emailjs.send('service_qa302rb','template_rrsb3r9',{
+      to_email:email, to_name:'there',
+      product_name:name, product_price:price,
+      product_description:desc, product_link:link
+    }).then(()=>alert(`Notified ${email}`)).catch(e=>alert('Error: '+e.text));
+  };
+
+  window.addProductAndNotify = async () => {
+    const name = document.getElementById('pName').value.trim();
+    const price = document.getElementById('pPrice').value.trim();
+    const desc = document.getElementById('pDesc').value.trim();
+    const link = document.getElementById('pLink').value.trim();
+    if(!name||!price){alert('Product name and price are required.');return;}
+    try {
+      await addDoc(collection(db,'products'),{name,price,desc,link,createdAt:serverTimestamp()});
+      // Notify all subscribers
+      const snap = await getDocs(collection(db,'subscribers'));
+      const sends=[];
+      snap.forEach(d=>{
+        sends.push(emailjs.send('service_qa302rb','template_rrsb3r9',{
+          to_email:d.data().email, to_name:'there',
+          product_name:name, product_price:price,
+          product_description:desc, product_link:link
+        }));
+      });
+      await Promise.all(sends);
+      document.getElementById('formSuccess').style.display='inline';
+      setTimeout(()=>document.getElementById('formSuccess').style.display='none',4000);
+    }catch(e){alert('Error: '+e.message||e.text);}
+  };
+
+  window.addProductOnly = async () => {
+    const name = document.getElementById('pName').value.trim();
+    const price = document.getElementById('pPrice').value.trim();
+    const desc = document.getElementById('pDesc').value.trim();
+    const link = document.getElementById('pLink').value.trim();
+    if(!name||!price){alert('Product name and price are required.');return;}
+    try {
+      await addDoc(collection(db,'products'),{name,price,desc,link,createdAt:serverTimestamp()});
+      document.getElementById('formSuccess').textContent='✓ Product saved!';
+      document.getElementById('formSuccess').style.display='inline';
+      setTimeout(()=>document.getElementById('formSuccess').style.display='none',3000);
+    }catch(e){alert('Error: '+e.message);}
+  };
+</script>
+
+</body>
+</html>
